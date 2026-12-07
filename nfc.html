@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#151225"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>NFC 写卡台 · 2027</title>
+<style>
+:root{--ink:#fff6ef;--muted:#d9c8dc;--line:#ffffff26;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#151225;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 12% 10%,#ad658c80 0,transparent 48%),radial-gradient(ellipse at 95% 30%,#6f74af90 0,transparent 55%),linear-gradient(155deg,#24182e,#171425 55%,#302940);background-attachment:fixed}
+main{max-width:520px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+.kicker{font:10px var(--mono);letter-spacing:3px;color:#f2d5e3}h1{font:400 clamp(26px,7vw,34px)/1.3 var(--serif);letter-spacing:.06em;margin:10px 0 6px}.lead{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 18px}
+.card{border:1px solid #edc3d65c;border-radius:20px;background:linear-gradient(150deg,#322740e8,#171626ed 60%,#35314bd9);box-shadow:0 20px 50px #0d091d65,inset 0 1px 0 #fff2;padding:16px;margin:0 0 14px}
+.card h2{font:600 14px/1.4 inherit;margin:0 0 10px;letter-spacing:.04em}.card h2 small{font:10px var(--mono);color:#cdb9d6;margin-left:6px;letter-spacing:1px}
+label{font-size:12px;color:var(--muted)}input{width:100%;margin:6px 0 8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0e0c1a;color:var(--ink);font:13px var(--mono)}
+.meter{height:6px;border-radius:6px;background:#ffffff1c;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a4ffdf,#bda6ff,#ff9ec9);transition:width .3s}.meta{display:flex;justify-content:space-between;font:10px var(--mono);color:#cdb9d6;margin-top:6px}.meta b.bad{color:#ff9e9e}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+button,.btn{min-height:48px;border-radius:24px;border:1px solid #ffffff40;background:#ffffff10;color:#f6deed;font:inherit;font-size:13px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.go{border-color:#ffeddf62;background:linear-gradient(115deg,#ffe4dc,#d9bee9 58%,#b8c9eb);color:#30213e;font-weight:600;grid-column:1/-1}button:disabled{opacity:.45}
+.status{min-height:44px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#0e0c1a;border:1px solid var(--line);font:12px/1.7 var(--mono);color:#e7d3ec;white-space:pre-line}.status.ok{border-color:#a4ffdf80;color:#c9ffef}.status.err{border-color:#ff9e9e80;color:#ffd1d1}
+.pulse{width:90px;height:90px;margin:4px auto 0;position:relative;display:none}.pulse.on{display:block}.pulse i{position:absolute;inset:0;border-radius:50%;border:1px solid #f7ceb9;animation:r 2s ease-out infinite;opacity:0}.pulse i:nth-child(2){animation-delay:.66s}.pulse i:nth-child(3){animation-delay:1.33s}@keyframes r{0%{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
+ol{margin:0;padding-left:20px;font-size:12.5px;line-height:1.9;color:var(--muted)}ol b{color:var(--ink);font-weight:500}code{font:11px var(--mono);background:#ffffff14;padding:1px 5px;border-radius:5px;word-break:break-all}
+.foot{font:10px var(--mono);letter-spacing:1px;color:#bfaecb;text-align:center;margin-top:18px}
+@media(prefers-reduced-motion:reduce){.pulse i{animation:none;opacity:.6}}
+</style></head>
+<body><main>
+<div class="kicker">NFC WRITER · NTAG213 · 13.56 MHz</div>
+<h1>把信号写进电路板</h1>
+<p class="lead">这是送礼人自己用的写卡页，不会出现在贺卡里。芯片里只写一条网址；对方手机碰一碰，系统弹出通知，点开就进入贺卡并播放“信号接入”动画。</p>
+
+<section class="card">
+<h2>① 写入的网址 <small>URI RECORD</small></h2>
+<label for="url">建议保留末尾的 <code>?n</code>：贺卡靠它识别“来自 NFC”，然后弹出信号接入动画。</label>
+<input id="url" inputmode="url" autocomplete="off" spellcheck="false">
+<div class="meter"><i id="bar"></i></div><div class="meta"><span id="bytes">— / 144 字节</span><span id="fit">NTAG213 容量</span></div>
+<div class="row"><button id="copy">复制网址</button><a class="btn" id="test" href="./?n">模拟碰一碰 ↗</a></div>
+</section>
+
+<section class="card">
+<h2>② 安卓 Chrome 一键写入 <small>WEB NFC</small></h2>
+<div class="row"><button class="go" id="write">写入 NFC 标签</button><button id="verify">读取校验</button><button id="stop" disabled>取消</button></div>
+<div class="pulse" id="pulse" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="status" id="status" role="status" aria-live="polite">正在检测浏览器是否支持 Web NFC…</div>
+</section>
+
+<section class="card">
+<h2>③ iPhone 或不支持的浏览器 <small>FALLBACK</small></h2>
+<ol>
+<li>安装 <b>NFC Tools</b>（iOS/安卓都有）或 NXP <b>NFC TagWriter</b>。</li>
+<li>点上面的 <b>复制网址</b>。</li>
+<li>NFC Tools：<b>写</b> → <b>添加记录</b> → <b>网址 / URL</b> → 粘贴 → <b>写 / 写入</b>，把手机贴到板子的天线上。</li>
+<li>写完用 <b>读</b> 校验：记录类型是 URI，网址完全一致。</li>
+<li><b>不要</b>勾选“锁定 / 只读”，以后网页更新，芯片无需重写。</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>④ 碰一碰时会发生什么 <small>WHAT SHE SEES</small></h2>
+<ol>
+<li><b>iPhone</b>（XS 及以后）：亮屏解锁，靠近板子，顶部弹出“在 Safari 中打开”通知，点一下即可。</li>
+<li><b>安卓</b>：打开 NFC 开关，亮屏解锁靠近；多数机型直接打开浏览器，部分机型先弹出选择框。</li>
+<li>网页检测到 <code>?n</code>：播放“检测到 13.56 MHz 载波 → 握手 → 读取 NDEF”的信号接入弹窗，再进入贺卡。</li>
+</ol>
+</section>
+<p class="foot">TO H. · 2027 · NFC WRITER</p>
+</main>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),url=$('url'),status=$('status'),CAP=144;
+// NDEF URI prefix table (NFC Forum URI RTD); the longest matching prefix is stored as one byte.
+const PRE=['','http://www.','https://www.','http://','https://','tel:','mailto:'];
+function ndefBytes(u){let best=0;PRE.forEach((p,k)=>{if(p&&u.startsWith(p)&&p.length>PRE[best].length)best=k});const rest=new TextEncoder().encode(u.slice(PRE[best].length)).length,payload=1+rest,record=3+1+payload+(payload>255?3:0),tlv=(record>254?4:2)+record+1;return tlv}
+const base=new URL('./',location.href);base.search='';base.hash='';url.value=base.href+'?n';
+function update(){const b=ndefBytes(url.value.trim()),ok=b<=CAP;$('bytes').innerHTML=`<b class="${ok?'':'bad'}">${b}</b> / ${CAP} 字节`;$('bar').style.width=Math.min(100,b/CAP*100)+'%';$('fit').textContent=ok?'容量充足 ✓':'超出 NTAG213 容量';$('test').href=url.value.trim()||'./?n';return ok}
+url.addEventListener('input',update);update();
+function say(t,kind=''){status.textContent=t;status.className='status '+kind}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url.value.trim());say('已复制：\n'+url.value.trim(),'ok')}catch{url.select();say('请长按输入框手动复制。')}});
+const supported='NDEFReader' in window;let ctrl=null;
+function busy(on){$('pulse').classList.toggle('on',on);$('write').disabled=on||!supported;$('verify').disabled=on||!supported;$('stop').disabled=!on}
+if(!supported){busy(false);say(window.isSecureContext?'这个浏览器不支持 Web NFC（只有安卓 Chrome 89+ 支持）。\n请按 ③ 用 NFC Tools 写入。':'需要 HTTPS 页面才能使用 Web NFC。','err')}else say('支持 Web NFC ✓  点“写入 NFC 标签”，然后把手机背面贴住板子。');
+function explain(e){const m={NotAllowedError:'没有获得 NFC 权限，或 NFC 开关未打开。',NotSupportedError:'设备没有 NFC，或标签不支持 NDEF。',NetworkError:'标签离开太快了，请贴住 1–2 秒再移开。',AbortError:'已取消。',InvalidStateError:'上一次操作还没结束，稍后再试。'};return m[e?.name]||(e?.message||String(e))}
+$('write').addEventListener('click',async()=>{const u=url.value.trim();if(!/^https:\/\//.test(u)){say('网址必须以 https:// 开头。','err');return}if(!update()){say('网址太长，NTAG213 装不下。','err');return}ctrl=new AbortController();busy(true);say('等待标签… 请把手机背面贴住板子上的天线。');try{await new NDEFReader().write({records:[{recordType:'url',data:u}]},{overwrite:true,signal:ctrl.signal});navigator.vibrate?.([20,60,20]);say('写入成功 ✓\n'+u+'\n建议再点“读取校验”确认一次。','ok')}catch(e){say('写入失败：'+explain(e),'err')}finally{ctrl=null;busy(false)}});
+$('verify').addEventListener('click',async()=>{ctrl=new AbortController();busy(true);say('读取中… 请把手机贴住标签。');try{const r=new NDEFReader();await r.scan({signal:ctrl.signal});r.onreadingerror=()=>say('读到了标签，但内容无法解析（可能是空卡）。','err');r.onreading=ev=>{const recs=[...ev.message.records].map(rec=>{let d='';try{d=new TextDecoder(rec.encoding||'utf-8').decode(rec.data)}catch{}return`${rec.recordType}: ${d}`});const same=recs.some(x=>x.endsWith(url.value.trim()));say(`序列号 ${ev.serialNumber||'—'}\n${recs.join('\n')||'（空）'}\n${same?'与当前网址一致 ✓':'与当前网址不一致'}`,same?'ok':'err');ctrl?.abort();ctrl=null;busy(false)}}catch(e){say('读取失败：'+explain(e),'err');ctrl=null;busy(false)}});
+$('stop').addEventListener('click',()=>{ctrl?.abort();ctrl=null;busy(false);say('已取消。')});
+})();
+</script></body></html>
