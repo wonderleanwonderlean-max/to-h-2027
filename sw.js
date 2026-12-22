@@ -1,5 +1,5 @@
 // 打开过一次后，断网也能再打开。优先用网络上的新版本，3 秒没回应就用缓存。
-const CACHE='h2027-v1',ROOT=new URL('./',self.location).href,FONT=ROOT+'serif.woff';
+const CACHE='h2027-v2',ROOT=new URL('./',self.location).href,FONT=ROOT+'serif.woff';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll([ROOT,FONT])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('h2027-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools import subset
 root = pathlib.Path(__file__).resolve().parent.parent
-html = ''.join((root / p).read_text(encoding='utf-8') for p in ('index.html', 'tools/build_preview.py', 'tools/v9/script.js'))
+html = ''.join((root / p).read_text(encoding='utf-8') for p in ('index.html',))
 chars = {c for c in html if ord(c) > 0x2000} | {chr(i) for i in range(32, 127)} | set('·×')
 f = TTFont('C:/Windows/Fonts/NotoSerifSC-VF.ttf')
 o = subset.Options(); o.layout_features = ['kern']; o.hinting = False; o.name_IDs = [0, 1, 2, 13, 14]

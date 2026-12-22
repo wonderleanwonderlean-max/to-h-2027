@@ -1,9 +1,9 @@
 # 2027 · NFC 数字礼物（V7 Grand Finale II）
 
-单文件静态站点，无构建、无后端。基线：交接包 V6 Grand Finale，保留全部文案与交互。
+单文件静态站点，无后端；`index.html` 由 `tools/build.py` 生成。基线：交接包 V6 Grand Finale，保留全部文案与交互。
 
 ## 文件
-- `index.html`：贺卡本体（序章 → 调频 → 信件 → 星空烟花）。
+- `index.html`（生成）：贺卡本体（序章 → 调频 → 信件 → 星空烟花）。
 - `nfc.html`：写卡台（送礼人自用）。安卓 Chrome 可直接用 Web NFC 写入 NTAG213；iPhone 用 NFC Tools。
 - `_headers`：Cloudflare Pages 响应头（GitHub Pages 会忽略）。`.nojekyll`：让 GitHub Pages 原样发布。
 
@@ -65,12 +65,12 @@
 - 烟花颜色：光迹改用正常叠加，只有光晕相加，不再泛白。
 - 字体：`serif.woff` 是从 Noto Serif SC（OFL）裁出的子集，只含页面用到的字。**改了文案后要重跑** `python tools/mkfont.py`，否则新字会显示成手机自带字体。
 - 离线：`sw.js` 让打开过一次的手机断网也能再打开首页；联网时优先取新版本。
-- 预览版：`preview/index.html` 由 `python -X utf8 tools/build_preview.py` 从首页生成，不要手改。改首页后重跑一次。
+- `/preview/` 只剩跳转到首页，之前发出去的预览链接仍然可用。
 
 ## 维护定位（Ctrl+F）
 `nfcGate`/`openGate` 信号接入弹窗 · `const volleys` 演出编排 · `SHOW_END` 演出结束 · `TIERS` 画质档位 · `function explode` 烟花形态 · `glyphs` 粒子文字 · `go(` 转场 · `buildPCB` 背景电路布线 · `powerOn`/`injectPulse` 电流 · `antenna` 天线线圈 · `board-flow` 卡片电流 · `MOL=` 调频分子 · `LOTS=` 新年签 · `ignite` 星座点亮 · `LEO=` 狮子座 · `confide` 告白卡 · `bouquet` 花束 · `BDAY_H` 生日彩蛋。
 
-## V9 视觉重做（只在 /preview/，芯片首页未改）
+## V9 视觉重做（2026-12-22 起为芯片首页）
 
 - 天色跟着故事走：开场黄昏 → 调频入夜 → 拆信深夜
 - 首屏水晶球：小狮子坐在雪里，手指拨动或摇手机（安卓）会扬雪；点一下它会说话
@@ -79,7 +79,9 @@
 - 烟花夜空下，小狮子坐在山坡上看；烟花秀结束后另一只狮子走过来，收下花后靠近
 - 花束重画：一枝红玫瑰居中，周围是小花、满天星和蝴蝶结
 
-源文件：`tools/v9/art.py`（插画）、`tools/v9/style.css`、`tools/v9/script.js`，由 `tools/build_preview.py` 拼进 `preview/index.html`（不要手改生成文件）。改完运行：
+源文件：`tools/v9/art.py`（插画）、`tools/v9/style.css`、`tools/v9/script.js`，由 `tools/build.py` 叠加到底稿 `tools/base.html`（V8 稳定版首页）上，生成 `index.html`（不要手改生成文件）。改完运行：
 
-    python -X utf8 tools/build_preview.py
+    python -X utf8 tools/build.py
     python -X utf8 tools/mkfont.py
+
+想换回旧首页：把 `tools/base.html` 复制成 `index.html`，重跑 `tools/mkfont.py`，再把 `sw.js` 里的缓存版本号加一。

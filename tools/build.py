@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build preview/index.html (the 'full version') from the live index.html.
-Live page stays untouched; everything new is layered on top here."""
+"""Build index.html (the live card) from tools/base.html (the V8 card).
+Edit base.html, tools/v9/* or this file, then rerun; never hand-edit index.html."""
 import re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-src = (ROOT / 'index.html').read_text(encoding='utf8')
+src = (ROOT / 'tools' / 'base.html').read_text(encoding='utf8')
 anime = (ROOT / 'tools' / 'anime-3.2.2.min.js').read_text(encoding='utf8').strip()
 s = src
 
@@ -13,10 +13,6 @@ def rep(old, new, count=1):
     assert n == count, (n, old[:100])
     s = s.replace(old, new)
 
-# own progress key, so testing the preview never moves the live card's progress
-rep("const K='h2027.at'", "const K='h2027p.at'")
-s = s.replace('serif.woff', '../serif.woff').replace("register('sw.js')", "register('../sw.js')")
-rep('<title>To 小何 · 2027</title>', '<title>To 小何 · 2027 · 预览</title>')
 
 # ---------------------------------------------------------------- CSS
 CSS = r"""
@@ -177,7 +173,7 @@ rep('<div class="night-space"></div>', '<div class="night-space"></div><div clas
 rep("s.beginPath();s.arc(o.x,o.y,o.size*.7,0,TAU);s.fill()", "if(o.size>1.15){const q=o.size*2.7,z=q*.24;s.beginPath();s.moveTo(o.x,o.y-q);s.lineTo(o.x+z,o.y-z);s.lineTo(o.x+q,o.y);s.lineTo(o.x+z,o.y+z);s.lineTo(o.x,o.y+q);s.lineTo(o.x-z,o.y+z);s.lineTo(o.x-q,o.y);s.lineTo(o.x-z,o.y-z);s.closePath();s.fill()}else{s.beginPath();s.arc(o.x,o.y,o.size*.7,0,TAU);s.fill()}")
 rep("try{window.__bootOff&&window.__bootOff()}catch(e){}\n</script></body></html>", (V9 / 'script.js').read_text(encoding='utf8') + "try{window.__bootOff&&window.__bootOff()}catch(e){}\n</script></body></html>")
 
-out = ROOT / 'preview' / 'index.html'
+out = ROOT / 'index.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(s, encoding='utf8', newline='\n')
 print('wrote', out, len(s.encode('utf8')), 'bytes')
