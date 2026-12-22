@@ -56,5 +56,16 @@
 - 生日彩蛋：浏览器不支持农历时直接不触发，避免把公历 8 月 20 日误当生日。农历八月二十：2027 年为公历 9 月 20 日，2028 年为公历 10 月 8 日。
 - `robots.txt`：项目页在 github.io 子路径下，搜索引擎只读域名根目录的 robots.txt，所以真正起作用的是页面里的 noindex 标签。
 
+## V8 合并版
+- 不中断：夜空打开时保持屏幕常亮（Wake Lock）；切到后台或锁屏只暂停，回来接着放（搜 `wake`、`hidAt`）。
+- 不误触：按钮浮出来之前点不到；信号弹窗没播完时点一下直接快进（搜 `nfBtn`、`gateLines`）。
+- 返回手势：一次关一层（花束 / 告白卡 → 夜空 → 离开网页）（搜 `pushLayer`、`exitSky`）。
+- 告白卡：打开时背后的标题和控件全部隐去；收花后可以点“那些话，再看一遍 ›”。进度只进不退，看完后再打开能直接回到结尾（搜 `talk`、`rearm`）。
+- 声音：夜空里也有音效开关；落幕起播放八音盒版《友谊地久天长》（传统曲目，公版；静音时不放）；所有声音过同一个压缩器，不爆音（搜 `TUNE=`、`busNode`）。
+- 烟花颜色：光迹改用正常叠加，只有光晕相加，不再泛白。
+- 字体：`serif.woff` 是从 Noto Serif SC（OFL）裁出的子集，只含页面用到的字。**改了文案后要重跑** `python tools/mkfont.py`，否则新字会显示成手机自带字体。
+- 离线：`sw.js` 让打开过一次的手机断网也能再打开首页；联网时优先取新版本。
+- 预览版：`preview/index.html` 由 `python -X utf8 tools/build_preview.py` 从首页生成，不要手改。改首页后重跑一次。
+
 ## 维护定位（Ctrl+F）
 `nfcGate`/`openGate` 信号接入弹窗 · `const volleys` 演出编排 · `SHOW_END` 演出结束 · `TIERS` 画质档位 · `function explode` 烟花形态 · `glyphs` 粒子文字 · `go(` 转场 · `buildPCB` 背景电路布线 · `powerOn`/`injectPulse` 电流 · `antenna` 天线线圈 · `board-flow` 卡片电流 · `MOL=` 调频分子 · `LOTS=` 新年签 · `ignite` 星座点亮 · `LEO=` 狮子座 · `confide` 告白卡 · `bouquet` 花束 · `BDAY_H` 生日彩蛋。
