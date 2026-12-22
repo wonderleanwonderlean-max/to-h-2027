@@ -1,0 +1,99 @@
+
+/* ===== V9: 日落 → 深夜 · 花瓣狮子 ===== */
+:root{--pearl:linear-gradient(112deg,#fff7f1 4%,#ffdfe2 34%,#ecd9ff 66%,#d8e9ff 96%)}
+html,body{background:#1b1838}body:before,body:after{display:none}
+.skyset,.skyset>*{position:fixed;inset:0;height:100vh;height:100lvh;pointer-events:none;z-index:0;overflow:hidden}
+.skyset .sk{opacity:0;transition:opacity 1.8s ease}
+.sk.dusk{background:radial-gradient(90% 34% at 50% 60%,#ffd9ae 0,#ffb79ecc 34%,#f78fa000 100%),linear-gradient(180deg,#2c3270 0,#5a4f97 22%,#a1689f 42%,#ec92a0 57%,#ffc49c 67%,#b56b8c 80%)}
+.sk.late{background:radial-gradient(80% 26% at 50% 68%,#f39ea3b0 0,#d2708f00 100%),linear-gradient(180deg,#191b4a 0,#38337a 28%,#7c5394 52%,#cf7f97 70%,#5d3a68 86%)}
+.sk.deep{background:radial-gradient(90% 30% at 50% 78%,#7a4f94b0 0,#4d357c00 100%),linear-gradient(180deg,#0e1030 0,#1d1f52 36%,#3a2f72 66%,#4a3268 100%)}
+body[data-stage=intro] .dusk,body[data-stage=tune] .late,body[data-stage=letter] .deep{opacity:1}
+.skyset .stars{transition:opacity 2s;opacity:.35;background-repeat:repeat;background-size:190px 230px;background-image:radial-gradient(1.4px 1.4px at 22px 36px,#fff,transparent),radial-gradient(1px 1px at 88px 92px,#ffe9d2,transparent),radial-gradient(1.7px 1.7px at 148px 28px,#fff,transparent),radial-gradient(1px 1px at 52px 158px,#e2d9ff,transparent),radial-gradient(1.2px 1.2px at 168px 176px,#fff,transparent),radial-gradient(.9px .9px at 118px 210px,#fff,transparent);-webkit-mask-image:linear-gradient(#000 20%,transparent 62%);mask-image:linear-gradient(#000 20%,transparent 62%)}
+body[data-stage=tune] .stars{opacity:.65}body[data-stage=letter] .stars{opacity:1}
+.cloud{position:absolute;left:0;border-radius:50%;filter:blur(14px);opacity:.55;will-change:transform;animation:drift 70s ease-in-out infinite alternate}
+.cloud.a{top:19%;left:-22%;width:76%;height:46px;background:linear-gradient(90deg,transparent,#ffd3cf,transparent)}.cloud.b{top:33%;left:48%;width:84%;height:38px;background:linear-gradient(90deg,transparent,#ffc6b8,transparent);animation-duration:90s}.cloud.c{top:47%;left:-10%;width:66%;height:26px;background:linear-gradient(90deg,transparent,#ffe3c4,transparent);animation-duration:54s}
+body[data-stage=letter] .cloud{opacity:.12}@keyframes drift{to{transform:translateX(16vw)}}
+.skyset .hills{top:auto;bottom:0;height:46vh;height:46lvh;width:100%}.hills .h1{fill:#8a5388;transition:fill 1.8s}.hills .h2{fill:#563462;transition:fill 1.8s}.hills .h3{fill:#2a1b41;transition:fill 1.8s}
+body[data-stage=tune] .hills .h1{fill:#5a3b74}body[data-stage=tune] .hills .h2{fill:#392655}body[data-stage=tune] .hills .h3{fill:#1f1638}body[data-stage=letter] .hills .h1{fill:#33285c}body[data-stage=letter] .hills .h2{fill:#241c46}body[data-stage=letter] .hills .h3{fill:#181233}
+.hills .win{fill:#ffdf9e;animation:bqTw 5s ease-in-out infinite}
+#bg{opacity:.34}
+.shell:before,.shell:after{display:none}.top,.footer{border-color:#ffffff1f}
+.monogram{border-radius:50%!important;width:36px;height:36px;display:grid;place-items:center;padding:0!important;font-size:22px!important;letter-spacing:0!important}
+.kicker{display:none}
+#boot{background:linear-gradient(180deg,#2c3270,#5a4f97 30%,#a1689f 56%,#ec92a0 78%,#ffc49c)}
+/* buttons: pearl */
+.primary,.gate-accept,.night-show{background:var(--pearl);color:#43264c;border:1px solid #fff9;box-shadow:0 10px 30px #1b123b45,inset 0 1px 0 #fff,inset 0 -8px 16px #d9a5d42e}
+.primary .arrow{color:#a4568a}
+.stage h1,.stage h2{letter-spacing:.06em;text-shadow:0 2px 18px #1d143a80}
+/* ---- intro: snow globe in front of the year ---- */
+#intro.active{display:flex}.intro-head{display:contents}
+#intro .hero-year{order:1;width:100%;text-align:center;font-size:min(43vw,190px)!important;line-height:.8;margin:2px 0 0!important;letter-spacing:-.075em!important;background:linear-gradient(180deg,#fff9f2 12%,#ffe0d4 58%,#ffc3bd 100%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 6px 26px #ff9fa655);animation:none;padding:.06em .08em .1em 0}
+#intro .hero-year span{display:none}
+#intro .coil{order:2;width:min(262px,68vw);height:min(262px,68vw);margin:calc(min(43vw,190px)*-.36) auto 0;cursor:grab;touch-action:pan-y}
+#intro h1{order:3;margin:34px 0 0;font-size:clamp(25px,7vw,32px)}#intro .sub{order:4;margin:6px 0 20px;color:#f6e3ea}
+#intro .log{display:none}#intro .primary{order:5}#intro .resume{order:6}#intro .note{order:7}
+.orbit,.orb,.orb-caption{display:none!important}
+.globe{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#5663ab 0,#a88ac8 38%,#f1b4bf 64%,#ffe2c9 80%);box-shadow:0 22px 50px #2a174a80,0 0 60px #ffc9b080;-webkit-user-select:none;user-select:none;transform:translateZ(0)}
+.coil .globe svg{display:block}.globe .gscene{position:absolute;inset:0;width:100%;height:100%}.globe .lion{position:absolute;height:auto!important;left:27%;width:46%!important;bottom:11%;overflow:visible}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.globe:before{content:"";position:absolute;inset:0;border-radius:50%;z-index:5;pointer-events:none;box-shadow:inset 0 0 0 1.5px #fffc,inset 0 0 22px #ffffffa0,inset -14px -18px 38px #7f5fc070,inset 16px 12px 34px #ffffff55,inset 0 -26px 40px #ffb5c855}
+.globe:after{content:"";position:absolute;inset:0;border-radius:50%;z-index:6;pointer-events:none;background:radial-gradient(17% 9% at 29% 19%,#fffffff0,#ffffff00 75%),radial-gradient(5% 3.5% at 41% 11.5%,#ffffffd8,transparent),radial-gradient(60% 60% at 50% 46%,transparent 84%,#bfe9ff66 92%,#ffd0f388 97%,transparent),radial-gradient(22% 6% at 68% 91%,#ffffff70,transparent)}
+.gbase{position:absolute;left:14%;right:14%;bottom:-13%;height:21%;z-index:-1}
+.coil svg.antenna{bottom:-15%;left:-16%;width:132%;z-index:-2}.coil:after{display:none}
+.antenna .ant-base{stroke:#ffe0a8;stroke-opacity:.75}
+.lion-head{transform-origin:60px 74px;transform-box:view-box}.lion .lion-head{animation:lNod 6s ease-in-out infinite}@keyframes lNod{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.4deg)}}
+.lion-tail{transform-origin:80px 118px;transform-box:view-box;animation:lTail 3.6s ease-in-out infinite}@keyframes lTail{50%{transform:rotate(9deg)}}
+.lion-eyes{transform-origin:60px 49px;transform-box:view-box;animation:lBlink 5.2s infinite}@keyframes lBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.lion-happy{opacity:0}.lion.joy .lion-happy{opacity:1}.lion.joy .lion-eyes{opacity:0}.lion.joy .lion-head{animation:lJoy .5s ease-in-out 3}@keyframes lJoy{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg) translateY(-2px)}70%{transform:rotate(8deg) translateY(-2px)}}
+.say{position:absolute;left:62%;top:15%;z-index:8;padding:6px 12px;border-radius:15px 15px 15px 4px;background:#fffaf5;color:#6b3f63;font:12.5px/1.5 var(--serif);white-space:nowrap;opacity:0;transform:scale(.5);transform-origin:0 100%;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s;pointer-events:none;box-shadow:0 6px 18px #2a174a40}.say.on{opacity:1;transform:none}
+/* ---- tune ---- */
+.scope{background:linear-gradient(165deg,#241d4ed9,#1a1538e6)!important;border-color:#ffd6d650!important;border-radius:26px}
+.range{height:40px}.range::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(to right,#ffd9a8,#ff9fb8 var(--p),#ffffff2e var(--p))}.range::-webkit-slider-thumb{width:36px;height:36px;margin-top:-14px;border:2px solid #fff;background:radial-gradient(circle at 50% 50%,#ffe9c4 0 24%,#f7a5b6 26% 52%,#ffd9dc 54%);box-shadow:0 4px 16px #ff9fb8a0}.range::-moz-range-thumb{width:34px;height:34px;background:#f7a5b6}
+/* ---- letter: envelope with a wax seal ---- */
+#wrap{position:relative}.env-l{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:none}
+#letter.has-env .env-l{display:block}.env-back{z-index:0}.card-tilt{position:relative;z-index:1}.env-front{z-index:2}.env-flap{z-index:3;transform-origin:50% 0;transition:transform .75s cubic-bezier(.5,0,.3,1),opacity .5s}
+.env-front,.env-back{filter:drop-shadow(0 16px 26px #0c0a2466);transition:transform .8s cubic-bezier(.5,0,.4,1),opacity .6s}
+.env-seal{position:absolute;left:50%;top:58%;width:88px;height:88px;margin:-44px 0 0 -44px;z-index:5;padding:0;border:0;background:none;display:none;filter:drop-shadow(0 5px 7px #4b10298c);animation:sealIdle 3.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}#letter.has-env .env-seal{display:block}@keyframes sealIdle{50%{transform:scale(1.045)}}
+.env-seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .7s cubic-bezier(.4,0,.7,1),opacity .6s}.env-seal .sa{clip-path:polygon(0 0,58% 0,44% 24%,60% 46%,42% 70%,52% 100%,0 100%)}.env-seal .sb{clip-path:polygon(58% 0,100% 0,100% 100%,52% 100%,42% 70%,60% 46%,44% 24%)}
+.env-seal:after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid #ffd3da;opacity:0;animation:sealRing 3.4s ease-out infinite}@keyframes sealRing{0%,30%{opacity:.7;transform:scale(.75)}80%,100%{opacity:0;transform:scale(1.25)}}
+.env-hint{display:none;margin:18px 0 0;font:14px var(--serif);letter-spacing:.14em;color:#ffe3dc}#letter.sealed .env-hint{display:block}
+#letter.sealed .card-tilt{transform:scale(.9);visibility:hidden}#letter.sealed .flip,#letter.sealed .ending,#letter.sealed .tiny,#letter.sealed .wish,#letter.sealed .wish-msg,#letter.sealed .lot-shelf,#letter.sealed .finale-actions,#letter.sealed .replay{display:none}
+#letter.sealed{justify-content:flex-start;padding-top:9vh}#letter.sealed .card-wrap{margin-top:9vh}
+#letter.crack .env-seal{animation:none;pointer-events:none}#letter.crack .env-seal:after{display:none}#letter.crack .sa{transform:translate(-34px,64px) rotate(-38deg);opacity:0}#letter.crack .sb{transform:translate(38px,70px) rotate(34deg);opacity:0}
+#letter.opened .env-flap{transform:perspective(900px) rotateX(178deg);z-index:0}
+#letter.rise .card-tilt{visibility:visible;transform:translateY(-52%) scale(.9);transition:transform .95s cubic-bezier(.3,0,.2,1)}
+#letter.settle .card-tilt{transform:none;transition:transform .9s cubic-bezier(.3,0,.2,1);z-index:4}#letter.settle .env-front,#letter.settle .env-back{transform:translateY(46%) scale(.94);opacity:0}#letter.settle .env-flap{opacity:0}
+#letter.reveal .flip,#letter.reveal .ending,#letter.reveal .tiny,#letter.reveal .wish,#letter.reveal .finale-actions{animation:nfSub 1s ease-out both}
+.face{background:radial-gradient(ellipse at 90% 6%,#ffd9cf,transparent 48%),radial-gradient(ellipse at 5% 100%,#cbbcf0,transparent 58%),linear-gradient(145deg,#fff1ec,#fbe3ea 48%,#ddd3f5)!important;box-shadow:0 6px 0 #c9a9c6,0 8px 0 #7a5a86,0 26px 46px #0a08205c!important}
+.back{background:radial-gradient(ellipse at 96% 0,#a85f88,transparent 58%),linear-gradient(150deg,#322a63,#231c49 72%,#4d3d78)!important}
+.foilmark{display:none}.front .holo{opacity:.2}.front h3,.front .year,.front p{position:relative;z-index:1}.front p{color:#4a2c50!important;font-size:12.5px}.front h3 em{color:#a4568a!important}.card-lion{position:absolute;right:14px;bottom:30px;width:31%;pointer-events:none}.card-lion .lion{display:block;width:100%}
+.finale-open{min-height:58px;background:linear-gradient(100deg,#ffd9a833,#ff9fb855 45%,#a99bff4d);border-color:#ffe3ed90}
+/* ---- fortune cards ---- */
+.lot{perspective:1100px;background:radial-gradient(ellipse at 50% 45%,#3b2a5ce0,#0f0c22f2 70%)}
+.lot-card{width:min(286px,80vw);padding:20px 22px 20px;border-radius:20px;border:1px solid #f2cf98aa;background:radial-gradient(120% 60% at 50% 0,#5a3a6a,transparent 70%),linear-gradient(170deg,#33234f,#1e1638 60%,#33224c);transform-style:preserve-3d;animation:lotFlip 1.15s cubic-bezier(.25,.8,.3,1) both}
+@keyframes lotFlip{0%{transform:translateY(70px) rotateY(-200deg) scale(.7);opacity:0}25%{opacity:1}100%{transform:none}}
+.lot-face{position:absolute;inset:-1px;border-radius:20px;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:repeating-linear-gradient(45deg,#f2cf9814 0 1px,transparent 1px 11px),repeating-linear-gradient(-45deg,#f2cf9814 0 1px,transparent 1px 11px),linear-gradient(160deg,#8e3558,#4b1f4d);border:1px solid #f2cf98;display:grid;place-items:center}.lot-face svg{width:46%}
+.lot-foil{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffe9f040 42%,#d6f3ff40 50%,#fff3cf40 58%,transparent 70%);background-size:260% 100%;animation:foil 4.6s ease-in-out infinite;mix-blend-mode:screen}@keyframes foil{0%{background-position:130% 0}60%,100%{background-position:-40% 0}}
+.lot-art{display:block;width:128px;height:128px;margin:6px auto -4px}.lot-art .rays{transform-origin:60px 60px;transform-box:view-box;animation:spin 60s linear infinite}
+.lot-rank{margin-top:4px}.lot-title{font-size:36px}.lot-text{margin:4px 0 12px}
+.lot-shelf{display:flex;justify-content:center;gap:9px;margin:14px 0 0}.lot-shelf i{width:38px;height:52px;border-radius:8px;border:1px dashed #ffffff40;display:grid;place-items:center;transition:background .5s,border-color .5s}.lot-shelf i.got{border:1px solid #f2cf98b0;background:linear-gradient(170deg,#4a2f63,#241a40);animation:bqBloom .7s cubic-bezier(.2,.9,.3,1.25)}.lot-shelf svg{width:30px;height:30px;opacity:0}.lot-shelf .got svg{opacity:1}
+.wish{min-height:52px;min-width:210px;background:#ffffff17;border-color:#ffd9dc80;font-size:13px}.wish:before{background:linear-gradient(90deg,#ff9fb8,#ffd9a8)}
+/* ---- night: two lions on the hill ---- */
+.watch{position:absolute;left:0;right:0;bottom:0;height:calc(var(--panel,200px) + 34px);z-index:0;pointer-events:none;transition:opacity .8s,transform 1.5s cubic-bezier(.4,0,.2,1)}.night.playing .watch{transform:translateY(calc(var(--panel,200px) - 74px))}
+.watch .ground{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.watch .pal{position:absolute;bottom:calc(100% - 14px);width:80px;transition:transform 1.6s cubic-bezier(.4,0,.2,1)}.watch .pal svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 7px #ffcba860)}
+.watch .her{left:calc(50% - 82px)}.watch .him{left:calc(50% + 24px);width:66px;opacity:0;transform:translateX(56vw)}
+.watch.two .him{opacity:1;transform:none;transition:transform 3.4s cubic-bezier(.3,.1,.3,1),opacity .4s}.watch.two .him svg{animation:hop .425s ease-in-out 8}@keyframes hop{50%{transform:translateY(-7px) rotate(-3deg)}}
+.watch.near .him{transform:translateX(-20px);transition:transform 1.8s ease-in-out}.watch.near .her .lion-head{animation:lean 1.6s ease forwards}@keyframes lean{to{transform:rotate(7deg)}}
+.watch .lion-head{animation:lNod 5s ease-in-out infinite}
+.night.talking .watch{opacity:0}.night.playing .night-bottom{opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.night-bottom{transition:opacity .8s,visibility 0s}
+body[data-sky=stars] .watch{opacity:0}
+.confide{background:radial-gradient(ellipse at 50% 36%,#3a2a5af2,#14102cfb 74%)}
+.night{background:radial-gradient(120% 30% at 50% 88%,#a65f8f66 0,transparent 100%),linear-gradient(180deg,#0b0d28 0,#1a1b4c 45%,#3a2c69 82%,#4b3269)}.night-finale:before{inset:-60px 0 -40px;background:radial-gradient(ellipse 62% 46% at 50% 48%,#0c0a1e99,transparent)}
+.bq-meetcap{margin-top:4px}.bouquet .bq-stage{margin-bottom:34px}.bouquet .bq-stage{width:min(270px,68vw)}.bq-knot{animation:bqFade 1s 2.2s both}
+.gate{background:linear-gradient(180deg,#20245af5,#4a3f86f5 34%,#a4668ff2 64%,#3a2450f8 92%)}.gate-card{background:linear-gradient(160deg,#3b2c5cf5,#231b42fa)}
+@media(max-height:820px){.scope canvas{height:172px}#tune .sub{margin-bottom:4px}.scope{margin:10px 0 16px}#tune .lock-msg{min-height:52px}}
+@media(max-height:740px){.night-finale{top:78px}.watch .pal{width:54px;bottom:calc(100% - 10px)}.watch .her{left:calc(50% - 60px)}.watch .him{left:calc(50% + 16px);width:45px}.watch.near .him{transform:translateX(-13px)}#intro .hero-year{font-size:min(37vw,150px)!important}#intro .coil{width:min(222px,58vw);height:min(222px,58vw);margin-top:calc(min(37vw,150px)*-.4)}#intro h1{margin-top:30px}#intro .sub{margin-bottom:14px}#letter.sealed{padding-top:3vh}#letter.sealed .card-wrap{margin-top:5vh}}
+@media(max-height:600px){.watch.near .pal{opacity:0;transition:opacity .6s}#intro .coil{width:170px;height:170px}.lot-art{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){.cloud,.lion-head,.lion-tail,.lion-eyes,.env-seal,.env-seal:after,.lot-foil,.lot-art .rays,.hills .win,.watch .him svg{animation:none!important}}

@@ -140,6 +140,43 @@ rep("try{window.__bootOff&&window.__bootOff()}catch(e){}\n</script></body></html
 # inline anime.js before the main script (keeps its MIT licence header)
 rep('<script>window.__prog=', '<script>\n' + anime + '\n</script>\n<script>window.__prog=')
 
+# ================================================================ V9: visual redesign layered on top (tools/v9/)
+sys.path.insert(0, str(ROOT / 'tools' / 'v9'))
+sys.dont_write_bytecode = True
+import art
+V9 = ROOT / 'tools' / 'v9'
+rep('</style>\n<canvas id="bg"', (V9 / 'style.css').read_text(encoding='utf8') + '</style>\n<canvas id="bg"')
+hills = ('<svg class="hills" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 92C60 40 110 48 160 78C210 106 250 40 310 34C350 30 380 54 400 70V300H0Z"/>'
+         '<path class="h2" d="M0 142C50 118 90 96 150 116C220 140 260 96 320 104C360 110 384 128 400 134V300H0Z"/><path class="h3" d="M0 196C70 160 130 168 200 184C270 200 330 160 400 172V300H0Z"/>'
+         '<g class="win"><rect x="58" y="133" width="2" height="2.600"/><rect x="63" y="134" width="2" height="2.600"/><rect x="322" y="122" width="2" height="2.600"/><rect x="286" y="124" width="1.800" height="2.400"/></g></svg>')
+rep('<canvas id="bg"', art.DEFS + art.lot_symbols() + '<div class="skyset" aria-hidden="true"><div class="sk dusk"></div><div class="sk late"></div><div class="sk deep"></div><div class="stars"></div><div class="clouds"><i class="cloud a"></i><i class="cloud b"></i><i class="cloud c"></i></div>' + hills + '</div><canvas id="bg"')
+# snow globe
+gscene = ('<svg class="gscene" viewBox="0 0 200 200"><circle cx="148" cy="52" r="13" fill="#fff6df"/><circle cx="148" cy="52" r="22" fill="#fff6df" opacity=".25"/><path d="M0 128C40 108 70 118 104 122C140 126 168 104 200 116V200H0Z" fill="#c69ad0" opacity=".65"/>'
+          '<g fill="#6c8f8a"><path d="M36 150L50 112L64 150ZM39 134L50 98L61 134Z"/></g><g fill="#fff" opacity=".85"><path d="M46 109L50 98L54 109Q50 106 46 109ZM43 125L47 117Q50 121 54 118L57 125Q50 121 43 125Z"/></g><g><circle cx="46" cy="130" r="1.700" fill="#ffd970"/><circle cx="54" cy="138" r="1.700" fill="#ff9fb4"/><circle cx="51" cy="120" r="1.500" fill="#ffd970"/><circle cx="44" cy="145" r="1.600" fill="#ff9fb4"/></g>'
+          '<g fill="#7fa39a"><path d="M150 152L160 124L170 152Z"/></g><path d="M157 132L160 124L163 132Q160 130 157 132Z" fill="#fff"/><path d="M0 160C46 140 78 150 108 150C146 150 170 142 200 156V200H0Z" fill="#fff8f6"/><path d="M0 174C60 160 130 172 200 168V200H0Z" fill="#f3dcea"/></svg>')
+rep('<div class="orb"><span class="orb-mark">H.</span></div>', '<div class="globe" id="globe">' + gscene + art.lion_front() + '<canvas id="snow"></canvas></div><span class="say" id="say" aria-hidden="true"></span>')
+rep("orb.addEventListener('click',()=>$('start').click());orb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('start').click()}});", '')
+rep("'触碰光球，开启序章'", "'水晶球里的小狮子，摇一摇或点一下'")
+# envelope + lion on the card
+wax = '<defs><radialGradient id="wax" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#e8708a"/><stop offset=".45" stop-color="#b83255"/><stop offset="1" stop-color="#7a1735"/></radialGradient></defs>'
+E = 'viewBox="0 0 330 256" preserveAspectRatio="none" aria-hidden="true"'
+rep('<div class="card-tilt" id="tilt">', f'<svg class="env-l env-back" {E}><defs><linearGradient id="evA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ec"/><stop offset=".55" stop-color="#f9dce1"/><stop offset="1" stop-color="#e6c3dc"/></linearGradient><linearGradient id="evB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe4e4"/><stop offset="1" stop-color="#f0c9d3"/></linearGradient><linearGradient id="evC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6f1"/><stop offset="1" stop-color="#f3cfd7"/></linearGradient><pattern id="evP" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#8f3a5c"/><path d="M0 0V14M7 0V14" stroke="#f2cf98" stroke-opacity=".45" stroke-width=".8"/></pattern></defs><rect width="330" height="256" rx="12" fill="url(#evP)"/></svg><div class="card-tilt" id="tilt">')
+m = re.search(r'(ALWAYS ON / 2027</span></div></div></div>)</div>', s); assert m
+s = s.replace(m.group(0), m.group(1) + f'<svg class="env-l env-front" {E}><path d="M0 5V244Q0 256 12 256H318Q330 256 330 244V5L178 132Q165 142 152 132Z" fill="url(#evA)"/><path d="M3 252L140 122M327 252L190 122" stroke="#d7a6b8" stroke-opacity=".6" fill="none"/><path d="M6 254L150 140Q165 130 180 140L324 254Q322 256 318 256H12Q8 256 6 254Z" fill="url(#evB)"/><path d="M6 254L150 140Q165 130 180 140L324 254" fill="none" stroke="#fff" stroke-opacity=".8"/></svg><svg class="env-l env-flap" {E}><path d="M12 0H318Q330 0 328 9L184 150Q165 167 146 150L2 9Q0 0 12 0Z" fill="url(#evC)" stroke="#e7bccb" stroke-width=".8"/><path d="M18 8H312L178 140Q165 152 152 140Z" fill="none" stroke="#d9a35f" stroke-opacity=".55"/></svg><button class="env-seal" id="envSeal" aria-label="拆开火漆，打开信封"><svg class="sa" viewBox="0 0 78 78" aria-hidden="true">{wax}{art.seal_face()}</svg><svg class="sb" viewBox="0 0 78 78" aria-hidden="true">{art.seal_face()}</svg></button></div><p class="env-hint">轻触火漆，拆开这封信</p>', 1)
+rep('<p id="frontcopy">', '<span class="card-lion" aria-hidden="true">' + art.lion_front() + '</span><p id="frontcopy">')
+# fortune cards
+rep('<div class="lot-card">', '<div class="lot-card"><i class="lot-face" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#lotRays"/><use href="#lotA2"/></svg></i><i class="lot-foil" aria-hidden="true"></i>')
+rep('<span class="lot-rank" id="lotRank">', '<svg class="lot-art" viewBox="0 0 120 120" aria-hidden="true"><use class="rays" href="#lotRays"/><use id="lotArt" href="#lotA0"/></svg><span class="lot-rank" id="lotRank">')
+rep('<p class="wish-msg" id="wishmsg" aria-live="polite"></p>', '<p class="wish-msg" id="wishmsg" aria-live="polite"></p><div class="lot-shelf" id="lotShelf" aria-hidden="true"></div>')
+# bouquet
+bq = re.search(r'<svg class="bq-svg".*?</svg>', s, re.S).group(0)
+s = s.replace(bq, art.bouquet(), 1)
+# the hill with two lions
+rep('<div class="night-space"></div>', '<div class="night-space"></div><div class="watch" id="watch" aria-hidden="true"><svg class="ground" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 40C80 12 140 4 200 4S320 12 400 40V200H0Z" fill="#17122e"/><path d="M0 40C80 12 140 4 200 4S320 12 400 40" fill="none" stroke="#8f78c8" stroke-opacity=".5" stroke-width="1.200" vector-effect="non-scaling-stroke"/><g opacity=".7"><circle cx="40" cy="34" r="1.5" fill="#ff9fb4"/><circle cx="72" cy="30" r="1.5" fill="#ffe6b4"/><circle cx="96" cy="24" r="1.5" fill="#fff"/><circle cx="128" cy="20" r="1.5" fill="#ff9fb4"/><circle cx="262" cy="16" r="1.5" fill="#ffe6b4"/><circle cx="290" cy="22" r="1.5" fill="#fff"/><circle cx="322" cy="26" r="1.5" fill="#ff9fb4"/><circle cx="356" cy="38" r="1.5" fill="#ffe6b4"/><circle cx="20" cy="48" r="1.5" fill="#fff"/><circle cx="308" cy="44" r="1.5" fill="#ffd9dc"/><circle cx="112" cy="44" r="1.5" fill="#ffd9dc"/></g></svg><div class="pal her">' + art.lion_back() + '</div><div class="pal him">' + art.lion_back(True) + '</div></div>')
+# taps leave four-point stars
+rep("s.beginPath();s.arc(o.x,o.y,o.size*.7,0,TAU);s.fill()", "if(o.size>1.15){const q=o.size*2.7,z=q*.24;s.beginPath();s.moveTo(o.x,o.y-q);s.lineTo(o.x+z,o.y-z);s.lineTo(o.x+q,o.y);s.lineTo(o.x+z,o.y+z);s.lineTo(o.x,o.y+q);s.lineTo(o.x-z,o.y+z);s.lineTo(o.x-q,o.y);s.lineTo(o.x-z,o.y-z);s.closePath();s.fill()}else{s.beginPath();s.arc(o.x,o.y,o.size*.7,0,TAU);s.fill()}")
+rep("try{window.__bootOff&&window.__bootOff()}catch(e){}\n</script></body></html>", (V9 / 'script.js').read_text(encoding='utf8') + "try{window.__bootOff&&window.__bootOff()}catch(e){}\n</script></body></html>")
+
 out = ROOT / 'preview' / 'index.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(s, encoding='utf8', newline='\n')

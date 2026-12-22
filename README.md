@@ -69,3 +69,17 @@
 
 ## 维护定位（Ctrl+F）
 `nfcGate`/`openGate` 信号接入弹窗 · `const volleys` 演出编排 · `SHOW_END` 演出结束 · `TIERS` 画质档位 · `function explode` 烟花形态 · `glyphs` 粒子文字 · `go(` 转场 · `buildPCB` 背景电路布线 · `powerOn`/`injectPulse` 电流 · `antenna` 天线线圈 · `board-flow` 卡片电流 · `MOL=` 调频分子 · `LOTS=` 新年签 · `ignite` 星座点亮 · `LEO=` 狮子座 · `confide` 告白卡 · `bouquet` 花束 · `BDAY_H` 生日彩蛋。
+
+## V9 视觉重做（只在 /preview/，芯片首页未改）
+
+- 天色跟着故事走：开场黄昏 → 调频入夜 → 拆信深夜
+- 首屏水晶球：小狮子坐在雪里，手指拨动或摇手机（安卓）会扬雪；点一下它会说话
+- 信要自己拆：点狮子火漆 → 信封打开 → 贺卡升起来
+- 五支签各有烫金图案，抽到后收进下面的五格签匣
+- 烟花夜空下，小狮子坐在山坡上看；烟花秀结束后另一只狮子走过来，收下花后靠近
+- 花束重画：一枝红玫瑰居中，周围是小花、满天星和蝴蝶结
+
+源文件：`tools/v9/art.py`（插画）、`tools/v9/style.css`、`tools/v9/script.js`，由 `tools/build_preview.py` 拼进 `preview/index.html`（不要手改生成文件）。改完运行：
+
+    python -X utf8 tools/build_preview.py
+    python -X utf8 tools/mkfont.py
