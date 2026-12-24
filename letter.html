@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0d1030">
+<title>一封信</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#0d1030}
+body{min-height:100svh;color:#e9e4f0;font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","STSong",serif;-webkit-font-smoothing:antialiased}
+.sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#0b0d28 0,#151743 55%,#2a2355 88%,#33285c)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky .hill{top:auto;height:26%}
+main{max-width:34rem;margin:0 auto;padding:max(64px,env(safe-area-inset-top)) 30px 20vh}
+button{font:inherit;color:inherit;background:none;border:1px solid #ffffff3d;border-radius:99px;min-height:48px;padding:0 30px;cursor:pointer}
+button:focus-visible{outline:2px solid #ffd9b8;outline-offset:3px}
+#cover{min-height:100svh;padding:0 30px 12vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:38px}
+#cover p{font-size:19px;line-height:2.1;letter-spacing:.06em}
+#cover button{font-size:15px;letter-spacing:.12em}
+article{animation:in 1.6s ease both}
+article p{font-size:17px;line-height:2.05;margin-bottom:1.5em;text-align:justify}
+article .to{margin-bottom:1.8em}
+article .from{text-align:right;margin-top:2.6em;opacity:.8}
+@keyframes in{from{opacity:0}}
+#cover .skip{border:0;margin-top:-26px;font-size:14px;letter-spacing:.06em;opacity:.72}.next{text-align:center;margin-top:72px}.next button{font-size:15px;letter-spacing:.06em}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+</style>
+
+<div class="sky" aria-hidden="true">
+<svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice" fill="#fff"><g opacity=".5"><circle cx="46" cy="88" r="1"/><circle cx="118" cy="42" r=".8"/><circle cx="203" cy="116" r="1.1"/><circle cx="291" cy="64" r=".8"/><circle cx="352" cy="148" r="1"/><circle cx="84" cy="214" r=".8"/><circle cx="318" cy="262" r=".9"/><circle cx="28" cy="338" r=".9"/><circle cx="366" cy="372" r=".8"/></g></svg>
+<svg class="hill" viewBox="0 0 390 200" preserveAspectRatio="none"><path fill="#241c46" d="M0 90C70 40 130 50 200 96S330 130 390 70V200H0Z"/><path fill="#181233" d="M0 140C90 100 160 118 230 146S340 160 390 132V200H0Z"/></svg>
+</div>
+
+<section id="cover">
+<p>有些话，写在这里。<br>你想看的时候再看。</p>
+<button id="open">打开</button>
+<button data-go class="skip">先不看，直接看贺卡</button>
+</section>
+
+<main id="letter" hidden>
+<article id="text"><p class="to">小何：</p><p class="from">Lin</p></article>
+<p class="next"><button data-go>看之前的贺卡</button></p>
+</main>
+
+<script>
+const $=i=>document.getElementById(i),from=document.querySelector('.from');
+new TextDecoder().decode(Uint8Array.from(atob('5Zyo6L+Z5q615oSf5oOF55u45aSE6YeM6Z2i5LiA5byA5aeL77yM5oiR5piv5b6I5byA5b+D55qE77yM5bC9566h5pyJ5Lqb5bCP55+b55u+77yM5L2G5piv5Zyo5oiR55yL5p2l5Lmf5LiA55u05Y676Kej5Yaz77yM6L+Y5piv5q+U6L6D5oSJ5b+r77yM5q+P5aSp5pyJ5L2g55qE5raI5oGv5bCx5b6I5byA5b+D77yM5bC9566h5L2g55qE5LiA5Lqb5Zue5bqU5Y+v6IO95rKh5pyJ6K6p5oiR5ruh5oSP77yM5oiR5Lmf5oSf6KeJ5Y+q5piv5pe26Ze06Zeu6aKY77yM55u05Yiw5YmN5Yeg5aSp5Lic56qX5LqL5Y+R55qE5pe25YCZ77yM5byA5b+D5bCx5Y+Y5oiQ5LqG5b6I6YeN55qE6LSf5ouF77yM5oiR5Lmf5oOz5LqG5b6I5aSa6Zeu6aKY77yM5oiR6L+Y5Lul5Li65piv5Y2V57qv55qE5pyJ6ZqU6ZiC77yM5Lul5Li65oqK6K+l6IGK55qE6YO96IGK5riF5qWa5bCx6KGM5LqG77yM5oqK5b+D57uT5omT5byA5bCx6KGM77yM5L2G5piv6IGK55qE5pe25YCZ5oiR5Y+R546w5Zug57Sg5pyJ5aW95aSa77yM5rKh5pyJ5oOz55qE6YKj5LmI566A5Y2V77yM5Y+N6ICM5b6I5aSa5LqL5oOF5qC55pys6IGK5LiN5riF5qWa77yM5L2G5aW95Zyo5L2g5Lmf55yf5b+D6K+05LqG5LiA5Lqb5b+D6YeM6K+d5ZCn77yM6K6p5oiR5oSP6K+G5Yiw5LqG5b6I5aSa77yMCuW9k+aXtuWPr+iDveW9k+WxgOiAhei/t++8jOS7peS4uumaj+WPo+eahOS4gOWPpeeOqeeskeaIluiAheS4gOS6m+Wwj+eahOaal+ekuuayoeacieWcqOaEj+WQp++8jOacgOi/keaDs+S6huW+iOWkmu+8jOaKiui/meS6m+S4sui1t+adpeaJjeavlOi+g+WujOaVtOeahOmHjeaWsOiupOivhuS6huS9oOS4gOasoe+8jOeOsOWcqOaEn+inieaIkeS7rOeahOaAp+agvOS4jeespu+8jOS5n+aYr+aIkeS7rOmDveiBiuS4jeWcqOS4gOi1t+eahOWOn+WboO+8jOW9k+aXtuS5n+eul+aYr+aIkeWPr+iDveavlOi+g+WGsuWKqOWQp++8jOmZt+eahOacieeCuea3se+8jOW+iOWkmuS4nOilv+ayoeWujOWFqOeci+a4healmu+8jOS5n+aAquaIkeacieeCueWNlee6r++8jOWBmuS6huS4gOS6m+i2iueVjOeahOS6i+aDhe+8jOWcqOi/memHjOWSjOS9oOivtOS4gOWjsOaKseatie+8jArmgLvkuYvvvIzmiJHop4nlvpfmiJHlnKjov5nmrrXmhJ/mg4XvvIzmiJbogIXlnKjnm7jlpITph4zpnaLlgZrnmoTlt7Lnu4/lvojliLDkvY3kuobvvIzlj6/og73mnInkupvorqnkvaDkuI3mu6HvvIzkvYbmmK/miJHpg73lsL3lipvkuobvvIzln7rmnKzpg73mmK/mjInnhafkvaDnmoTmhI/mgJ3otbDlkKfvvIzkuZ/lj6/og73mmK/miJHku6zkuI3lpJ/kupLnm7jkuobop6PvvIznhLblkI7lkI7nu63nmoTlj5HlsZXvvIzmiJHop4nlvpfkuZ/ml6DnvJjkuobvvIzor7TliLDov5nkuKrmiJHkuZ/kuIDnp43ml6DlipvmhJ/vvIzkuI3nn6XpgZPlkI7pnaLnmoTot6/or6XmgI7kuYjotbDvvIwK6L+Z5Yeg5aSp5oiR55qE5Y6L5Yqb56Gu5a6e5b6I5aSn77yM5b+D55yf55qE5aW955eb77yM5LiA55u05Zyo5oOz6L+Z5LiA5YiH5Yiw5bqV5YC85LiN5YC85b6X77yM5oSf6KeJ6L+ZMuS4quWkmuaciOWwseWDj+WBmuaipuS4gOagt++8jOaIkeS5n+iAg+iZkei/h+e7p+e7re+8jOS9huaYr+aIkeS5n+ecn+eahOe0r+S6hu+8jOS4jeaDs+WGjee7p+e7reS6hu+8jOWcqOaIkeavlOi+g+a4hemGkueahOaXtuWAmeaenOaWree7k+adn+i/meS4gOWIh+WQp++8jOiwouiwog=='),c=>c.charCodeAt(0))).split('\n').forEach(t=>{const p=document.createElement('p');p.textContent=t;from.before(p)});
+$('open').onclick=()=>{$('cover').hidden=true;$('letter').hidden=false;scrollTo(0,0)};
+// 进贺卡：带上 gift 标记，贺卡就不会再跳回这里
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.replace('./'+(location.search?location.search+'&':'?')+'gift'+location.hash));
+</script>
+</html>

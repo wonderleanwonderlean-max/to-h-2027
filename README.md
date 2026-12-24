@@ -7,6 +7,8 @@
 - `nfc.html`：写卡台（送礼人自用）。安卓 Chrome 可直接用 Web NFC 写入 NTAG213；iPhone 用 NFC Tools。
 - `_headers`：Cloudflare Pages 响应头（GitHub Pages 会忽略）。`.nojekyll`：让 GitHub Pages 原样发布。
 
+- `letter.html`：贺卡前面的一页信。首页没有 `?gift` 标记时先跳到这里，点按钮再进贺卡。想拿掉：删除 `tools/build.py` 末尾的跳转那一行，重跑脚本。
+
 ## NFC 流程
 芯片只存一条 URI：`<站点地址>/?n`。手机读卡后由系统弹出“打开网址”通知；页面检测到 `?n` 后播放“信号接入”弹窗（检测载波 → 握手 → 读取 NDEF），再进入序章。不带 `?n` 访问则直接进入序章。“再接收一次信号”也会重放这个弹窗。
 

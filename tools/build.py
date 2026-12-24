@@ -173,6 +173,9 @@ rep('<div class="night-space"></div>', '<div class="night-space"></div><div clas
 rep("s.beginPath();s.arc(o.x,o.y,o.size*.7,0,TAU);s.fill()", "if(o.size>1.15){const q=o.size*2.7,z=q*.24;s.beginPath();s.moveTo(o.x,o.y-q);s.lineTo(o.x+z,o.y-z);s.lineTo(o.x+q,o.y);s.lineTo(o.x+z,o.y+z);s.lineTo(o.x,o.y+q);s.lineTo(o.x-z,o.y+z);s.lineTo(o.x-q,o.y);s.lineTo(o.x-z,o.y-z);s.closePath();s.fill()}else{s.beginPath();s.arc(o.x,o.y,o.size*.7,0,TAU);s.fill()}")
 rep("try{window.__bootOff&&window.__bootOff()}catch(e){}\n</script></body></html>", (V9 / 'script.js').read_text(encoding='utf8') + "try{window.__bootOff&&window.__bootOff()}catch(e){}\n</script></body></html>")
 
+# letter.html comes first; its button returns here with ?gift
+rep('<meta charset="utf-8">', '<meta charset="utf-8"><script>if(!/[?&]gift/.test(location.search)){document.documentElement.style.display="none";location.replace("letter.html"+location.search+location.hash)}</script>')
+
 out = ROOT / 'index.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(s, encoding='utf8', newline='\n')
